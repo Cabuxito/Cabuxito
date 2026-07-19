@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore SeniorHjaelp.sln
+
+      - name: Build
+        run: dotnet build SeniorHjaelp.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test SeniorHjaelp.sln -c Release --no-build
+
+  # Deploy automático de main (plan: Azure App Service EU o Hetzner).
+  # Se activará cuando exista el destino y sus credenciales estén en
+  # los secrets del repo — hasta entonces el pipeline solo valida.

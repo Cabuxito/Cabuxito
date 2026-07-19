@@ -1,0 +1,12 @@
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <PageTitle>Siden findes ikke</PageTitle>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <p role="alert">Siden findes ikke. Gå tilbage til forsiden.</p>
+        </LayoutView>
+    </NotFound>
+</Router>
